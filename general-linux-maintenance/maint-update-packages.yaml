@@ -1,0 +1,26 @@
+- name: Update packages on debian devices
+  hosts: debian
+  become: true
+  tasks:
+    - name: Update all packages to their latest version
+      ansible.builtin.apt:
+        name: "*"
+        state: latest
+        update_cache: yes        
+- name: Update packages on fedora devices
+  hosts: fedora
+  become: true
+  tasks:
+    - name: Update all packages to their latest version
+      ansible.builtin.dnf5:
+        name: "*"
+        state: latest
+        update_cache: yes
+
+- name: Reboot all
+  hosts: fedora debian
+  tasks:
+    - name: Reboot VM
+      become: true
+      ansible.builtin.reboot:
+        reboot_timeout: 3600

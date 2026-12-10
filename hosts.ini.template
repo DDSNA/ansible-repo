@@ -1,0 +1,14 @@
+[airflow]
+192.168.1.107
+
+[airflow:vars]
+ansible_connection=ssh
+ansible_user=debian
+ansible_password=debian
+# designed to work best in a setup with 3 machine named ansible-1 through 3 on gcp. extensible indefinitely
+
+[fedora]
+
+[debian]
+
+[debian:vars]
